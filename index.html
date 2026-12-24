@@ -231,6 +231,29 @@ html.is-loading .site-loader{display:grid;place-items:center;position:fixed;inse
 .wrap{max-width:1120px;padding-left:clamp(14px,2.2vw,26px);padding-right:clamp(14px,2.2vw,26px)}
 .top{max-width:1120px;width:calc(100% - 24px)}
 @media(max-width:480px){.top{width:calc(100% - 16px)}}
+
+/* Project process */
+.process-track{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.process-track li{position:relative;padding:0 22px 0 0;min-width:0}
+.process-track li:not(:last-child)::before{content:"";position:absolute;top:23px;left:48px;right:0;border-top:2px dashed var(--ink);opacity:.55}
+.process-number{position:relative;display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;background:var(--pink);color:var(--ink);font-family:"Fredoka",system-ui,sans-serif;font-size:1.12rem;font-weight:600;box-shadow:2px 3px 0 var(--ink)}
+.process-track li:nth-child(2) .process-number{background:var(--lav)}
+.process-track li:nth-child(3) .process-number{background:var(--lime)}
+.process-track li:nth-child(4) .process-number{background:var(--mint)}
+.process-track h3{margin:17px 0 7px}
+.process-track p{margin:0;max-width:30ch}
+.footer-nav{gap:8px}
+@media(max-width:760px){
+ .process-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0}
+ .process-track li:nth-child(2)::before{display:none}
+}
+@media(max-width:480px){
+ .process-track{grid-template-columns:1fr;gap:0}
+ .process-track li{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:0 0 25px}
+ .process-track li:not(:last-child)::before,.process-track li:nth-child(2)::before{display:block;top:48px;left:23px;right:auto;bottom:0;border-top:0;border-left:2px dashed var(--ink)}
+ .process-track h3{margin:2px 0 6px}
+}
+
 </style>
 </head>
 <body id="top">
@@ -349,12 +372,12 @@ html.is-loading .site-loader{display:grid;place-items:center;position:fixed;inse
   <section id="workflow">
     <span class="tag t3">AI-ASSISTED DEVELOPMENT</span>
     <h2>How I approach a project</h2>
-    <div class="grid workflow-grid">
-      <article class="card"><div class="date">01</div><h3>Understand</h3><p>Review requirements and clarify the user and business goals.</p></article>
-      <article class="card"><div class="date">02</div><h3>Plan</h3><p>Structure the application and explore approaches with AI tools.</p></article>
-      <article class="card"><div class="date">03</div><h3>Build</h3><p>Develop responsive interfaces and backend logic.</p></article>
-      <article class="card"><div class="date">04</div><h3>Review and refine</h3><p>Debug, test and improve performance across the development cycle.</p></article>
-    </div>
+    <ol class="process-track">
+      <li><span class="process-number">01</span><div><h3>Understand</h3><p>Review requirements and clarify the user and business goals.</p></div></li>
+      <li><span class="process-number">02</span><div><h3>Plan</h3><p>Structure the application and explore approaches with AI tools.</p></div></li>
+      <li><span class="process-number">03</span><div><h3>Build</h3><p>Develop responsive interfaces and backend logic.</p></div></li>
+      <li><span class="process-number">04</span><div><h3>Review and refine</h3><p>Debug, test and improve performance across the development cycle.</p></div></li>
+    </ol>
   </section>
 
   <section id="education">
@@ -395,7 +418,7 @@ html.is-loading .site-loader{display:grid;place-items:center;position:fixed;inse
       <div class="footer-bio"><a class="footer-mark" href="#top" aria-label="Neha Dolera, back to top">ND</a>
         <strong>Neha Dolera</strong><span>Full Stack Developer</span><span>Rajkot, Gujarat, India</span>
       </div>
-      <div class="footer-nav"><h3>Explore</h3><a href="#about">About</a><a href="#projects">Projects</a><a href="#capabilities">Project Types</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#tools">Tools</a><a href="#workflow">Workflow</a><a href="#education">Education</a><a href="#showcase">Showcase</a></div>
+      <div class="footer-nav"><h3>Explore</h3><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div>
       <div class="footer-social"><h3>Connect</h3><a href="https://github.com/nehadev-exe" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.1-1.46-1.1-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.41.1 2.66.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.32.68.92.68 1.85v2.89c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>GitHub</a><a href="https://www.linkedin.com/in/neha-dolera-6943a3268" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v11H5zM5 4h3v3H5zM11 9h3v1.5c.6-1 1.7-1.8 3.5-1.8 2.5 0 3.5 1.6 3.5 4.5V20h-3v-6c0-1.5-.4-2.4-1.8-2.4s-2.2 1-2.2 2.7V20h-3z" fill="currentColor"/></svg>LinkedIn</a><a href="mailto:nehadolera1907@gmail.com"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>nehadolera1907@gmail.com</a>
         <button type="button" class="copy-email" id="copy-email">Copy email</button>
         <span id="copy-status" role="status" aria-live="polite"></span>
