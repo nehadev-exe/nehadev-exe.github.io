@@ -290,6 +290,56 @@ html.is-loading .site-loader{display:grid;place-items:center;position:fixed;inse
 .portrait-frame img{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:700px){.about-layout{grid-template-columns:1fr;gap:24px}.about-portrait{max-width:280px;transform:rotate(-1deg)}}
 
+
+/* Responsive layout */
+@media(max-width: 760px){
+  .wrap{width:100%;padding:26px 18px 42px}
+  .top{width:calc(100% - 20px);top:calc(6px + env(safe-area-inset-top,0px));margin-top:6px}
+  .top .bar{min-height:52px;padding:6px 9px;gap:8px}
+  .top .brand,.top .avatar-brand{width:40px;height:40px;flex-shrink:0}
+  .top nav{min-width:0;gap:2px;justify-content:center}
+  .top nav a{font-size:.88rem;padding:8px 7px}
+  .top .cta{font-size:.88rem;padding:8px 11px}
+  .hero{grid-template-columns:1fr;gap:22px}
+  .hero-text{min-width:0}
+  .photo{order:-1;width:min(210px,55vw);margin:0 auto}
+  .links{gap:9px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cap-card{min-width:0}
+  .about-layout{grid-template-columns:1fr;grid-template-areas:"portrait" "story";gap:24px}
+  .about-portrait{width:min(100%,260px);margin:8px auto 0}
+  .footer-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .footer-bio{grid-column:1/-1}
+  .footer-nav a,.footer-social a{min-height:36px;display:inline-flex;align-items:center}
+}
+@media(max-width:520px){
+  .wrap{padding:22px 16px 36px}
+  .top .bar{gap:5px;padding:5px 7px}
+  .top .brand,.top .avatar-brand{width:34px;height:34px}
+  .top nav{gap:0}
+  .top nav a{font-size:.78rem;padding:8px 5px}
+  .top .cta{font-size:.78rem;padding:7px 9px}
+  .top .cta .social-icon{display:none}
+  .hero h1{font-size:clamp(2.8rem,12vw,4rem)}
+  .grid,.cap-grid{grid-template-columns:1fr}
+  .card{min-width:0}
+  .cap-art{aspect-ratio:1.75}
+  .footer-invite,.footer-details,.footer-bottom{padding-left:16px;padding-right:16px}
+  .footer-details{grid-template-columns:1fr}
+  .footer-bio{grid-column:auto}
+  .footer-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;width:100%}
+  .footer-nav h3{grid-column:1/-1}
+  .footer-bottom{flex-wrap:wrap}
+  .job:has(.company-mark)>.date,.job:has(.company-mark)>h3,.job:has(.company-mark)>.org{padding-right:0}
+  .job .company-mark{position:static;margin:0 0 10px;width:100px;height:46px}
+  .job .company-initials{width:42px;height:42px}
+}
+@media(max-width:350px){
+  .top nav a{font-size:.72rem;padding:7px 4px}
+  .top .cta{font-size:.72rem;padding:7px}
+}
+
 </style>
 </head>
 <body id="top">
@@ -467,7 +517,7 @@ html.is-loading .site-loader{display:grid;place-items:center;position:fixed;inse
       <div class="footer-bio"><a class="footer-mark" href="#top" aria-label="Neha Dolera, back to top">ND</a>
         <strong>Neha Dolera</strong><span>Full Stack Developer</span><span>Rajkot, Gujarat, India</span>
       </div>
-      <div class="footer-nav"><h3>Explore</h3><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div>
+      <div class="footer-nav"><h3>Explore</h3><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#tools">AI &amp; Dev Tools</a><a href="#workflow">Workflow</a></div>
       <div class="footer-social"><h3>Connect</h3><a href="https://github.com/nehadev-exe" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.1-1.46-1.1-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.41.1 2.66.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.32.68.92.68 1.85v2.89c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>GitHub</a><a href="https://www.linkedin.com/in/neha-dolera-6943a3268" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v11H5zM5 4h3v3H5zM11 9h3v1.5c.6-1 1.7-1.8 3.5-1.8 2.5 0 3.5 1.6 3.5 4.5V20h-3v-6c0-1.5-.4-2.4-1.8-2.4s-2.2 1-2.2 2.7V20h-3z" fill="currentColor"/></svg>LinkedIn</a><a href="mailto:nehadolera1907@gmail.com"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>nehadolera1907@gmail.com</a>
         <button type="button" class="copy-email" id="copy-email">Copy email</button>
         <span id="copy-status" role="status" aria-live="polite"></span>
